@@ -27,10 +27,16 @@ if submit_button:
         # Legge i dati esistenti dal foglio Google
         dati_esistenti = conn.read()
         
+        # 1. Rimuove tutte le righe completamente vuote dal foglio esistente
+        dati_esistenti = dati_esistenti.dropna(how="all")
+        
         # Unisce i vecchi dati con il nuovo invitato
         dati_aggiornati = pd.concat([dati_esistenti, nuovo_invitato], ignore_index=True)
         
-        # Aggiorna il foglio Google
+        # 2. Sostituisce eventuali valori "NaN" (celle vuote) con un testo vuoto
+        dati_aggiornati = dati_aggiornati.fillna("")
+        
+        # Aggiorna il foglio Google con i dati puliti
         conn.update(data=dati_aggiornati)
         
         st.success(f"Grazie {nome}, la tua risposta è stata salvata!")
