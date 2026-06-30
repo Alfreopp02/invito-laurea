@@ -1,0 +1,15 @@
+[theme]
+# Colore principale (per bottoni, slider, palloncini ecc.)
+primaryColor = "#D4AF37"
+
+# Colore dello sfondo principale della pagina
+backgroundColor = "#000000"
+
+# Colore dello sfondo secondario (per riquadri, form, ecc.)
+secondaryBackgroundColor = "#111111"
+
+# Colore del testo
+textColor = "#D4AF37"
+
+# Stile del carattere
+font = "sans serif"
